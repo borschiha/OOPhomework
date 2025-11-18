@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task2</title>
+</head>
+
+<body>
+    <h2>ExtendedDate</h2>
+
+    <pre id="dateOutput"></pre>
+
+    <script>
+        class ExtendedDate extends Date {
+
+            getTextDate() {
+                const months = [
+                    "січня", "лютого", "березня", "квітня",
+                    "травня", "червня", "липня", "серпня",
+                    "вересня", "жовтня", "листопада", "грудня"
+                ];
+
+                return `${this.getDate()} ${months[this.getMonth()]}`;
+            }
+
+            isFuture() {
+                let now = new Date();
+                return this >= now;
+            }
+
+            isLeapYear() {
+                let year = this.getFullYear();
+                return (year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0);
+            }
+
+            nextDate() {
+                let nd = new Date(this);
+                nd.setDate(this.getDate() + 1);
+                return nd;
+            }
+        }
+
+        // ⚠ Перевірка методів (2, 3, 4)
+
+        let today = new ExtendedDate(); // сьогодні
+        let futureDate = new ExtendedDate("2030-05-10"); // майбутнє
+        let leapYearDate = new ExtendedDate("2024-02-10"); // високосний
+        let testDate = new ExtendedDate("2025-12-31"); // перевірка nextDate
+
+        let output = "";
+
+        output += "1) getTextDate():\n";
+        output += "Сьогодні: " + today.getTextDate() + "\n\n";
+
+        output += "2) isFuture():\n";
+        output += "Майбутня дата 2030-05-10 ? → " + futureDate.isFuture() + "\n";
+        output += "Сьогоднішня дата ? → " + today.isFuture() + "\n\n";
+
+        output += "3) isLeapYear():\n";
+        output += "2024 рік високосний? → " + leapYearDate.isLeapYear() + "\n";
+        output += "2025 рік високосний? → " + today.isLeapYear() + "\n\n";
+
+        output += "4) nextDate():\n";
+        output += "Поточна дата: 31.12.2025 → Наступна: " + testDate.nextDate().toLocaleDateString() + "\n";
+
+        document.getElementById("dateOutput").textContent = output;
+    </script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 1</title>
+</head>
+
+<body>
+    <h2>Маркер та заправний маркер</h2>
+    <script>
+        class Marker {
+            constructor(color, ink) {
+                this.color = color;
+                this.ink = ink; 
+            }
+
+            print(text) {
+                let result = "";
+
+                for (let char of text) {
+                    if (this.ink <= 0) break;
+
+                    if (char !== " ") {
+                        if (this.ink - 0.5 < 0) break;
+                        this.ink -= 0.5;
+                    }
+
+                    result += char;
+                }
+
+                document.writeln(`%c${result}`, `color: ${this.color};`);
+                document.writeln(`Залишок чорнил: ${this.ink.toFixed(1)}%`);
+            }
+        }
+
+
+        class RefillableMarker extends Marker {
+            refill() {
+                this.ink = 100;
+                document.writeln("Маркeр заправлено до 100%!");
+            }
+        }
+
+        let marker = new Marker("blue", 10);
+
+        marker.print("Hello World! Це тест роботи маркера.");
+        marker.print("Друкуємо далі...");
+
+        let refillMarker = new RefillableMarker("red", 5);
+
+        refillMarker.print("Текст до заправки.");
+        refillMarker.refill();
+        refillMarker.print("Текст після заправки!");
+
+    </script>
+</body>
+
+</html>
